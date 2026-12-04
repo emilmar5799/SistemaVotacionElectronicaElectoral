@@ -1,0 +1,81 @@
+<svg
+  width="800"
+  height="350"
+  viewBox="0 0 800 350"
+  xmlns="http://www.w3.org/2000/svg"
+  version="1.0"
+  role="img"
+  aria-labelledby="logo oep"
+  data-icon="logo oep"
+  data-author="Pxndxs"
+  preserveAspectRatio="xMidYMid meet"
+  >
+  <!-- Flag Colors -->
+  <rect width="90" height="100" x="10"  y="10" fill="#DA291C"></rect>
+  <rect width="90" height="100" x="120" y="10" fill="#F8E600"></rect>
+  <rect width="90" height="100" x="230" y="10" fill="#007A33"></rect>
+  <!-- Line -->
+  <rect width="310" height="20" x="10" y="135" fill="#CCCCCC"></rect>
+  <!-- OEP -->
+  <text
+    x="570"
+    y="100"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    font-family="Arial Black, sans-serif"
+    font-weight="800"
+    font-size="200"
+    fill="#AAAAAA"
+    stroke="#AAAAAA"
+    stroke-width="1"
+  >
+    OEP
+  </text>
+  <!-- Organo... -->
+  <text
+    x="48%"
+    y="200"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    font-family="Arial"
+    font-weight="400"
+    font-size="28"
+    fill="#AAAAAA"
+    stroke="#AAAAAA"
+    letter-spacing="4"
+    stroke-width="1"
+  >
+    ÓRGANO ELECTORAL PLURINACIONAL
+  </text>
+  <!-- Bolivia -->
+  <text
+    x="50%"
+    y="250"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    font-family="Calibri"
+    font-weight="200"
+    font-size="40"
+    fill="#AAAAAA"
+    letter-spacing="20"
+    stroke="#AAAAAA"
+    stroke-width="1"
+  >
+    BOLIVIA
+  </text>
+  <!-- Tribu... -->
+   <text
+    x="0"
+    y="330"
+    font-family="Arial"
+    font-weight="800"
+    font-size="40"
+    fill="#999999"
+    letter-spacing="2"
+    stroke="#999999"
+    stroke-width="1"
+  >
+    TRIBUNAL SUPREMO ELECTORAL
+  </text>
+  <!-- Copyright © 2025 DNTIC OEP | Pxndxs Este SVG es propiedad intelectual. -->
+</svg>

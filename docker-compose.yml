@@ -1,0 +1,33 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - backend/.env
+    networks:
+      - voting-network
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    env_file:
+      - frontend/.env
+    environment:
+      # Point the Next.js gRPC client to the backend container instead of localhost
+      - BACKEND_URL=backend:9090
+    networks:
+      - voting-network
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  voting-network:
+    driver: bridge

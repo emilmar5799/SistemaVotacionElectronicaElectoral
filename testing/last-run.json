@@ -1,0 +1,206 @@
+{
+  "generatedAt": "2026-11-11T14:47:42.581Z",
+  "grpc": "localhost:9090",
+  "staggerMs": 1500,
+  "burstMs": 13819,
+  "elections": [
+    {
+      "name": "Escrutinio Demo A",
+      "id": 10,
+      "url": "http://localhost:3000/results/10"
+    },
+    {
+      "name": "Escrutinio Demo B",
+      "id": 11,
+      "url": "http://localhost:3000/results/11"
+    }
+  ],
+  "citizens": [
+    "1122334",
+    "1234567",
+    "12909506",
+    "7654321"
+  ],
+  "attempts": [
+    {
+      "election": "Escrutinio Demo A",
+      "electionId": 10,
+      "citizen": "1122334",
+      "candidate": "1",
+      "ok": true,
+      "message": "Voto registrado en Polygon Amoy",
+      "txHash": "0x25b376cf73d7fcd8ce66b78435ffd2b49bcf29aea05e12c6ce3bc94cc6002cc4",
+      "ms": 3536
+    },
+    {
+      "election": "Escrutinio Demo A",
+      "electionId": 10,
+      "citizen": "1234567",
+      "candidate": "2",
+      "ok": true,
+      "message": "Voto registrado en Polygon Amoy",
+      "txHash": "0x97367827e19c5b176cc6d626d955a2fe719f49c5446445745c2d23363b657a02",
+      "ms": 4142
+    },
+    {
+      "election": "Escrutinio Demo A",
+      "electionId": 10,
+      "citizen": "12909506",
+      "candidate": "3",
+      "ok": true,
+      "message": "Voto registrado en Polygon Amoy",
+      "txHash": "0x0e73a7b64883adab0ed5e382d956dec33ab1a0c2d795e422a40d2ec322036da7",
+      "ms": 3144
+    },
+    {
+      "election": "Escrutinio Demo A",
+      "electionId": 10,
+      "citizen": "7654321",
+      "candidate": "1",
+      "ok": false,
+      "message": "Error en blockchain: nonce too low: next nonce 37, tx nonce 36",
+      "txHash": "",
+      "ms": 1733
+    },
+    {
+      "election": "Escrutinio Demo B",
+      "electionId": 11,
+      "citizen": "1122334",
+      "candidate": "2",
+      "ok": true,
+      "message": "Voto registrado en Polygon Amoy",
+      "txHash": "0x9c754a06091bb9a2cc40aefe32af18b32853f1497a431c4a43715ef9870e6f8b",
+      "ms": 3509
+    },
+    {
+      "election": "Escrutinio Demo B",
+      "electionId": 11,
+      "citizen": "1234567",
+      "candidate": "3",
+      "ok": false,
+      "message": "Error en blockchain: nonce too low: next nonce 38, tx nonce 37",
+      "txHash": "",
+      "ms": 1720
+    },
+    {
+      "election": "Escrutinio Demo B",
+      "electionId": 11,
+      "citizen": "12909506",
+      "candidate": "1",
+      "ok": true,
+      "message": "Voto registrado en Polygon Amoy",
+      "txHash": "0x8230b4080c6a44f6f265de450b7f70754677eefca117d5d96b26d4d861c3292d",
+      "ms": 3126
+    },
+    {
+      "election": "Escrutinio Demo B",
+      "electionId": 11,
+      "citizen": "7654321",
+      "candidate": "2",
+      "ok": true,
+      "message": "Voto registrado en Polygon Amoy",
+      "txHash": "0x08692335f32a1654ad2746f56b729c7999c81b1d88cd3c3609a539f5641cf147",
+      "ms": 3310
+    }
+  ],
+  "retries": [
+    {
+      "citizen": "7654321",
+      "electionName": "Escrutinio Demo A",
+      "electionId": 10,
+      "citizenName": "Maria Gomez",
+      "candidate": "1",
+      "ok": true,
+      "message": "Voto registrado en Polygon Amoy",
+      "txHash": "0x0016b5e7e5667071c1d378915433c7971b7ff7010ae6cd1f84724bc0b00c499c",
+      "ms": 3308
+    },
+    {
+      "citizen": "1234567",
+      "electionName": "Escrutinio Demo B",
+      "electionId": 11,
+      "citizenName": "Juan Perez",
+      "candidate": "3",
+      "ok": true,
+      "message": "Voto registrado en Polygon Amoy",
+      "txHash": "0xbfff3e7ef2d4f3c200841a7cc19d6d3ac232aace10fc72d7ab4461d1c0e9f15d",
+      "ms": 3277
+    }
+  ],
+  "verification": [
+    {
+      "election": "Escrutinio Demo A",
+      "electionId": 10,
+      "url": "http://localhost:3000/results/10",
+      "votedBefore": 0,
+      "expectedTotal": 4,
+      "onChainTotal": 4,
+      "dbVotes": 4,
+      "dbDistinct": 4,
+      "candidates": [
+        {
+          "id": "3",
+          "name": "Blank Vote",
+          "party": "",
+          "votes": 1
+        },
+        {
+          "id": "1",
+          "name": "Candidate A",
+          "party": "Partido Alfa",
+          "votes": 2
+        },
+        {
+          "id": "2",
+          "name": "Candidate B",
+          "party": "Partido Beta",
+          "votes": 1
+        }
+      ],
+      "expectedDistribution": {
+        "1": 2,
+        "2": 1,
+        "3": 1
+      },
+      "distributionMatchesPlan": true,
+      "consistent": true
+    },
+    {
+      "election": "Escrutinio Demo B",
+      "electionId": 11,
+      "url": "http://localhost:3000/results/11",
+      "votedBefore": 0,
+      "expectedTotal": 4,
+      "onChainTotal": 4,
+      "dbVotes": 4,
+      "dbDistinct": 4,
+      "candidates": [
+        {
+          "id": "3",
+          "name": "Blank Vote",
+          "party": "",
+          "votes": 1
+        },
+        {
+          "id": "1",
+          "name": "Candidate A",
+          "party": "Partido Alfa",
+          "votes": 1
+        },
+        {
+          "id": "2",
+          "name": "Candidate B",
+          "party": "Partido Beta",
+          "votes": 2
+        }
+      ],
+      "expectedDistribution": {
+        "1": 1,
+        "2": 2,
+        "3": 1
+      },
+      "distributionMatchesPlan": true,
+      "consistent": true
+    }
+  ]
+}

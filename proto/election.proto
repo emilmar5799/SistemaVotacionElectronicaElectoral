@@ -1,0 +1,122 @@
+syntax = "proto3";
+
+package election;
+
+option go_package = "github.com/bolivia-voting/backend/pb";
+
+// Service definition
+service VotingService {
+  // Authenticate user using mock data and return JWT
+  rpc Authenticate(AuthRequest) returns (AuthResponse);
+  // Get list of elections (periodos electorales)
+  rpc GetElections(Empty) returns (ElectionList);
+  // Get candidates of a specific election (opcional: election_id = 0 -> todas)
+  rpc GetCandidates(GetCandidatesRequest) returns (CandidateList);
+  // Cast a vote in a specific election
+  rpc CastVote(VoteRequest) returns (VoteResponse);
+  // Get election results (election_id = 0 -> todas las activas)
+  rpc GetResults(ResultsRequest) returns (ResultsResponse);
+  // Historial de votos on-chain (descifrado solo en backend autorizado)
+  rpc GetVoteHistory(Empty) returns (VoteHistoryResponse);
+  // Registrar hash de CI en Polygon (admin / migración)
+  rpc RegisterCitizenOnChain(RegisterCitizenRequest) returns (RegisterCitizenResponse);
+}
+
+message Empty {}
+
+message AuthRequest {
+  string ci = 1; // Carnet de Identidad
+  string password = 2; // For mock purposes
+}
+
+message AuthResponse {
+  string token = 1; // JWT
+  string message = 2;
+  bool success = 3;
+}
+
+message Election {
+  int32 id = 1;
+  string name = 2;
+  string start_time = 3;
+  string end_time = 4;
+  bool is_active = 5;
+}
+
+message ElectionList {
+  repeated Election elections = 1;
+}
+
+message GetCandidatesRequest {
+  int32 election_id = 1; // 0 = sin filtro (solo backend interno)
+}
+
+message Candidate {
+  string id = 1;
+  string name = 2;
+  string party = 3; // Partido con el que compite EN ESA elección (from election_candidates)
+  string description = 4;
+}
+
+message CandidateList {
+  repeated Candidate candidates = 1;
+}
+
+message VoteRequest {
+  int32 election_id = 1;
+  string candidate_id = 2;
+  // The JWT token should be passed in metadata/headers
+}
+
+message VoteResponse {
+  bool success = 1;
+  string transaction_hash = 2; // Polygon tx hash
+  string message = 3;
+}
+
+message Result {
+  string candidate_id = 1;
+  string candidate_name = 2;
+  string party = 3;
+  uint64 vote_count = 4;
+}
+
+message ResultsRequest {
+  int32 election_id = 1; // 0 = todas las elecciones activas
+}
+
+message ResultsResponse {
+  repeated ElectionResult elections = 1;
+}
+
+message ElectionResult {
+  Election election = 1;
+  repeated Result results = 2;
+}
+
+message VoteHistoryEntry {
+  uint64 vote_id = 1;
+  string transaction_hash = 2; // hash de la tx que emitió VoteRecorded (si se indexó)
+  string citizen_ci_masked = 3;
+  string candidate_id = 4;
+  string citizen_ci_hash = 5;
+  string candidate_id_hash = 6;
+  string encrypted_payload_hex = 7;
+  uint64 block_timestamp = 8;
+  string recorded_by = 9;
+}
+
+message VoteHistoryResponse {
+  repeated VoteHistoryEntry entries = 1;
+}
+
+message RegisterCitizenRequest {
+  string ci = 1;
+}
+
+message RegisterCitizenResponse {
+  bool success = 1;
+  string transaction_hash = 2;
+  string citizen_ci_hash = 3;
+  string message = 4;
+}

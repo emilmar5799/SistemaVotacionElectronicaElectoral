@@ -1,0 +1,15 @@
+[
+  {"ci":"9000001","nombre":"Administradora Demo","departamento":"La Paz","municipio":"La Paz","localidad":"Centro (demostración)","recinto":"Recinto demostración La Paz"},
+  {"ci":"9000002","nombre":"Jurado Demo","departamento":"Cochabamba","municipio":"Cochabamba","localidad":"Centro (demostración)","recinto":"Recinto demostración Cochabamba"},
+  {"ci":"9000003","nombre":"Electora Demo A","departamento":"Santa Cruz","municipio":"Santa Cruz de la Sierra","localidad":"Centro (demostración)","recinto":"Recinto demostración Santa Cruz de la Sierra"},
+  {"ci":"9000004","nombre":"Elector Demo B","departamento":"Chuquisaca","municipio":"Sucre","localidad":"Centro (demostración)","recinto":"Recinto demostración Sucre"},
+  {"ci":"9000011","nombre":"Electora Demo La Paz","departamento":"La Paz","municipio":"La Paz","localidad":"Centro (demostración)","recinto":"Recinto demostración La Paz"},
+  {"ci":"9000012","nombre":"Elector Demo Cochabamba","departamento":"Cochabamba","municipio":"Cochabamba","localidad":"Centro (demostración)","recinto":"Recinto demostración Cochabamba"},
+  {"ci":"9000013","nombre":"Electora Demo Santa Cruz","departamento":"Santa Cruz","municipio":"Santa Cruz de la Sierra","localidad":"Centro (demostración)","recinto":"Recinto demostración Santa Cruz de la Sierra"},
+  {"ci":"9000014","nombre":"Elector Demo Chuquisaca","departamento":"Chuquisaca","municipio":"Sucre","localidad":"Centro (demostración)","recinto":"Recinto demostración Sucre"},
+  {"ci":"9000015","nombre":"Electora Demo Oruro","departamento":"Oruro","municipio":"Oruro","localidad":"Centro (demostración)","recinto":"Recinto demostración Oruro"},
+  {"ci":"9000016","nombre":"Elector Demo Potosí","departamento":"Potosí","municipio":"Potosí","localidad":"Centro (demostración)","recinto":"Recinto demostración Potosí"},
+  {"ci":"9000017","nombre":"Electora Demo Tarija","departamento":"Tarija","municipio":"Tarija","localidad":"Centro (demostración)","recinto":"Recinto demostración Tarija"},
+  {"ci":"9000018","nombre":"Elector Demo Beni","departamento":"Beni","municipio":"Trinidad","localidad":"Centro (demostración)","recinto":"Recinto demostración Trinidad"},
+  {"ci":"9000019","nombre":"Electora Demo Pando","departamento":"Pando","municipio":"Cobija","localidad":"Centro (demostración)","recinto":"Recinto demostración Cobija"}
+]

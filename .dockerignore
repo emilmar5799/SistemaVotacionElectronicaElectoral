@@ -1,0 +1,13 @@
+.git
+.gitignore
+**/node_modules
+**/.next
+**/out
+**/dist
+**/*.exe
+docs
+contracts
+envoy
+supabase
+backend/.env
+frontend/.env
