@@ -10,6 +10,8 @@ export type Candidate = {
   name: string;
   party: string;
   description: string | null;
+  image_url: string | null;
+  citizen_ci: string | null;
 };
 
 export type ElectionRow = {
@@ -57,12 +59,24 @@ export async function fetchElections(): Promise<ElectionRow[]> {
 
 export async function fetchElectionCandidates(electionId: number): Promise<Candidate[]> {
   const res = await grpcGetCandidates(electionId);
-  return res.candidates.map((c) => ({ ...c, description: c.description || null }));
+  return res.candidates.map((c) => ({
+    ...c,
+    description: c.description || null,
+    image_url: c.image_url || null,
+    citizen_ci: c.citizen_ci || null,
+  }));
 }
 
-export async function fetchAllCandidates(): Promise<{ id: string; name: string }[]> {
+export async function fetchAllCandidates(): Promise<
+  { id: string; name: string; citizen_ci: string | null; image_url: string | null }[]
+> {
   const res = await grpcGetCandidates(0);
-  return res.candidates.map((c) => ({ id: c.id, name: c.name }));
+  return res.candidates.map((c) => ({
+    id: c.id,
+    name: c.name,
+    citizen_ci: c.citizen_ci || null,
+    image_url: c.image_url || null,
+  }));
 }
 
 export async function createElection(

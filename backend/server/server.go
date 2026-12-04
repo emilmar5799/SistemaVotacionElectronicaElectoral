@@ -145,12 +145,12 @@ func (s *VotingServer) candidatesForElection(ctx context.Context, electionID int
 	var err error
 	if electionID == 0 {
 		rows, err = db.Pool.Query(ctx,
-			`SELECT c.id, c.name, ''::text AS party, c.description
+			`SELECT c.id, c.name, ''::text AS party, c.description, c.image_url, c.citizen_ci
 			 FROM candidates c
 			 ORDER BY c.name ASC`)
 	} else {
 		rows, err = db.Pool.Query(ctx,
-			`SELECT c.id, c.name, ec.party, c.description
+			`SELECT c.id, c.name, ec.party, c.description, c.image_url, c.citizen_ci
 			 FROM candidates c
 			 JOIN election_candidates ec ON ec.candidate_id = c.id
 			 WHERE ec.election_id = $1
@@ -164,12 +164,18 @@ func (s *VotingServer) candidatesForElection(ctx context.Context, electionID int
 	var candidates []*pb.Candidate
 	for rows.Next() {
 		c := &pb.Candidate{}
-		var desc *string
-		if err := rows.Scan(&c.Id, &c.Name, &c.Party, &desc); err != nil {
+		var desc, imgURL, citizenCI *string
+		if err := rows.Scan(&c.Id, &c.Name, &c.Party, &desc, &imgURL, &citizenCI); err != nil {
 			return nil, fmt.Errorf("error scanning candidate: %v", err)
 		}
 		if desc != nil {
 			c.Description = *desc
+		}
+		if imgURL != nil {
+			c.ImageUrl = *imgURL
+		}
+		if citizenCI != nil {
+			c.CitizenCi = *citizenCI
 		}
 		candidates = append(candidates, c)
 	}
@@ -308,7 +314,7 @@ func (s *VotingServer) GetResults(ctx context.Context, req *pb.ResultsRequest) (
 	// Una consulta agrupada sustituye dos viajes a la BD por cada elección.
 	rows, err := db.Pool.Query(ctx,
 		`SELECT e.id, e.name, e.start_time, e.end_time, e.is_active,
-		        c.id, c.name, ec.party
+		        c.id, c.name, ec.party, c.image_url
 		 FROM elections e
 		 LEFT JOIN election_candidates ec ON ec.election_id = e.id
 		 LEFT JOIN candidates c ON c.id = ec.candidate_id
@@ -327,8 +333,8 @@ func (s *VotingServer) GetResults(ctx context.Context, req *pb.ResultsRequest) (
 		var name string
 		var start, end time.Time
 		var active bool
-		var candidateID, candidateName, party *string
-		if err := rows.Scan(&id, &name, &start, &end, &active, &candidateID, &candidateName, &party); err != nil {
+		var candidateID, candidateName, party, imageURL *string
+		if err := rows.Scan(&id, &name, &start, &end, &active, &candidateID, &candidateName, &party, &imageURL); err != nil {
 			rows.Close()
 			return nil, err
 		}
@@ -339,8 +345,12 @@ func (s *VotingServer) GetResults(ctx context.Context, req *pb.ResultsRequest) (
 			}})
 		}
 		if candidateID != nil && candidateName != nil && party != nil {
+			img := ""
+			if imageURL != nil {
+				img = *imageURL
+			}
 			elections[len(elections)-1].candidates = append(elections[len(elections)-1].candidates,
-				&pb.Candidate{Id: *candidateID, Name: *candidateName, Party: *party})
+				&pb.Candidate{Id: *candidateID, Name: *candidateName, Party: *party, ImageUrl: img})
 		}
 	}
 	if err := rows.Err(); err != nil {
@@ -400,7 +410,7 @@ func (s *VotingServer) cachedCandidateResults(ctx context.Context, electionID in
 			wg.Add(1)
 			go func() {
 				defer wg.Done()
-				r := &pb.Result{CandidateId: candidate.Id, CandidateName: candidate.Name, Party: candidate.Party}
+				r := &pb.Result{CandidateId: candidate.Id, CandidateName: candidate.Name, Party: candidate.Party, ImageUrl: candidate.ImageUrl}
 				if s.chain != nil {
 					limit <- struct{}{}
 					count, err := s.chain.GetCandidateVoteCount(ctx, uint64(electionID), candidate.Id)

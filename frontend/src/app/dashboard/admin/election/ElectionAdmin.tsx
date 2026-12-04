@@ -20,8 +20,19 @@ type Election = {
   is_active: boolean;
 };
 
-type CandidateListItem = { id: string; name: string };
-type ElectionCandidate = { id: string; name: string; party: string };
+type CandidateListItem = {
+  id: string;
+  name: string;
+  citizen_ci?: string | null;
+  image_url?: string | null;
+};
+type ElectionCandidate = {
+  id: string;
+  name: string;
+  party: string;
+  citizen_ci?: string | null;
+  image_url?: string | null;
+};
 
 function formatPeriod(p: Election) {
   return `${new Date(p.start_time).toLocaleString()} → ${new Date(p.end_time).toLocaleString()}`;
@@ -254,9 +265,30 @@ export default function ElectionAdmin({
                               key={c.id}
                               className="py-2 flex items-center justify-between gap-4"
                             >
-                              <div>
-                                <p className="text-sm font-medium">{c.name}</p>
-                                <p className="text-xs text-zinc-500">{c.party || "Sin partido"}</p>
+                              <div className="flex items-center gap-3">
+                                {c.image_url ? (
+                                  // eslint-disable-next-line @next/next/no-img-element
+                                  <img
+                                    src={c.image_url}
+                                    alt={c.name}
+                                    className="w-9 h-9 rounded-full object-cover border border-zinc-200 dark:border-zinc-700"
+                                  />
+                                ) : (
+                                  <div className="w-9 h-9 rounded-full bg-zinc-200 dark:bg-zinc-700 flex items-center justify-center text-xs font-medium">
+                                    {c.name.charAt(0)}
+                                  </div>
+                                )}
+                                <div>
+                                  <p className="text-sm font-medium">
+                                    {c.name}
+                                    {c.citizen_ci ? (
+                                      <span className="ml-2 text-xs font-mono text-zinc-500">
+                                        (CI: {c.citizen_ci})
+                                      </span>
+                                    ) : null}
+                                  </p>
+                                  <p className="text-xs text-zinc-500">{c.party || "Sin partido"}</p>
+                                </div>
                               </div>
                               <button
                                 onClick={() => handleUnlink(election.id, c.id)}
@@ -284,6 +316,7 @@ export default function ElectionAdmin({
                           {candidatesPool.map((c) => (
                             <option key={c.id} value={c.id}>
                               {c.name}
+                              {c.citizen_ci ? ` (CI: ${c.citizen_ci})` : ""}
                             </option>
                           ))}
                         </select>

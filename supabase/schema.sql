@@ -87,9 +87,17 @@ ALTER TABLE mock_citizens DROP COLUMN IF EXISTS voted_election_id;
 -- distintos según la elección, por eso vive en election_candidates.
 CREATE TABLE IF NOT EXISTS candidates (
     id VARCHAR(50) PRIMARY KEY,
+    citizen_ci VARCHAR(20) REFERENCES mock_citizens(ci) ON DELETE SET NULL,
     name VARCHAR(100) NOT NULL,
-    description TEXT
+    description TEXT,
+    image_url TEXT
 );
+
+ALTER TABLE candidates ADD COLUMN IF NOT EXISTS citizen_ci VARCHAR(20) REFERENCES mock_citizens(ci) ON DELETE SET NULL;
+ALTER TABLE candidates ADD COLUMN IF NOT EXISTS image_url TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_candidates_citizen_ci_unique
+    ON candidates(citizen_ci)
+    WHERE citizen_ci IS NOT NULL;
 
 -- Eliminar rastro del modelo anterior (party vino de aquí antes)
 ALTER TABLE candidates DROP COLUMN IF EXISTS party;

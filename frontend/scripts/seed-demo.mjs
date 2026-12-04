@@ -14,7 +14,7 @@ const fixture = JSON.parse(await readFile(resolve(root, "supabase/seed/demo-padr
 const client = await db.connect();
 try {
   await client.query("BEGIN");
-  for (const migration of ["009_electoral_locations.sql", "010_vote_geography.sql"]) {
+  for (const migration of ["009_electoral_locations.sql", "010_vote_geography.sql", "011_candidate_padron_and_photo.sql"]) {
     await client.query(await readFile(resolve(root, "supabase/migrations", migration), "utf8"));
   }
   const roleRows = await client.query("SELECT id, name FROM role");

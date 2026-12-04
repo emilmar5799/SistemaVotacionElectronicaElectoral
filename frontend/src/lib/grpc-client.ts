@@ -44,6 +44,8 @@ export type CandidateInfo = {
   name: string;
   party: string;
   description: string;
+  image_url: string;
+  citizen_ci: string;
 };
 
 export type ElectionResultInfo = {
@@ -53,6 +55,7 @@ export type ElectionResultInfo = {
     candidate_name: string;
     party: string;
     vote_count: number;
+    image_url?: string;
   }[];
 };
 

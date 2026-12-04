@@ -68,9 +68,18 @@ export default async function ElectionVotePage({
               key={candidate.id}
               className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded shadow-sm p-6 flex flex-col transition-colors"
             >
-              <div className="w-12 h-12 bg-zinc-100 dark:bg-zinc-800 rounded-full mb-6 flex items-center justify-center text-lg font-medium text-zinc-900 dark:text-zinc-100">
-                {candidate.name.charAt(0)}
-              </div>
+              {candidate.image_url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={candidate.image_url}
+                  alt={candidate.name}
+                  className="w-20 h-20 rounded-full object-cover border border-zinc-200 dark:border-zinc-700 mb-6 bg-zinc-100 dark:bg-zinc-800"
+                />
+              ) : (
+                <div className="w-20 h-20 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-full mb-6 flex items-center justify-center text-2xl font-medium text-zinc-900 dark:text-zinc-100">
+                  {candidate.name.charAt(0)}
+                </div>
+              )}
               <h3 className="text-xl font-medium mb-1">{candidate.name}</h3>
               <p className="text-zinc-600 dark:text-zinc-400 text-sm mb-4">
                 {candidate.party || 'Sin partido'}

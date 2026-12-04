@@ -77,14 +77,28 @@ export default async function Results() {
 
                         return (
                           <div key={result.candidate_id} className="relative">
-                            <div className="flex justify-between mb-3 items-end">
-                              <span className="text-lg font-medium">
-                                {displayName}
-                                {result.party && (
-                                  <span className="text-sm text-zinc-500"> · {result.party}</span>
+                            <div className="flex justify-between mb-3 items-center gap-4">
+                              <div className="flex items-center gap-3">
+                                {result.image_url ? (
+                                  // eslint-disable-next-line @next/next/no-img-element
+                                  <img
+                                    src={result.image_url}
+                                    alt={displayName}
+                                    className="w-10 h-10 rounded-full object-cover border border-zinc-200 dark:border-zinc-700 shrink-0"
+                                  />
+                                ) : (
+                                  <div className="w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-sm font-medium shrink-0">
+                                    {displayName.charAt(0)}
+                                  </div>
                                 )}
-                              </span>
-                              <span className="text-sm font-mono text-zinc-600 dark:text-zinc-400">
+                                <span className="text-lg font-medium">
+                                  {displayName}
+                                  {result.party && (
+                                    <span className="text-sm text-zinc-500"> · {result.party}</span>
+                                  )}
+                                </span>
+                              </div>
+                              <span className="text-sm font-mono text-zinc-600 dark:text-zinc-400 shrink-0">
                                 {votes.toLocaleString()} votos ({percentage}%)
                               </span>
                             </div>

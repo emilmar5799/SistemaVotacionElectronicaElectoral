@@ -56,6 +56,8 @@ message Candidate {
   string name = 2;
   string party = 3; // Partido con el que compite EN ESA elección (from election_candidates)
   string description = 4;
+  string image_url = 5;
+  string citizen_ci = 6;
 }
 
 message CandidateList {
@@ -79,6 +81,7 @@ message Result {
   string candidate_name = 2;
   string party = 3;
   uint64 vote_count = 4;
+  string image_url = 5;
 }
 
 message ResultsRequest {
