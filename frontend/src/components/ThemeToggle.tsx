@@ -39,11 +39,11 @@ export default function ThemeToggle() {
       aria-label={dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
       title={dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
       onClick={toggle}
-      className="fixed bottom-6 right-6 z-50 inline-flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border border-brand-hover/20 bg-brand text-white shadow-lg shadow-brand/30 transition-all hover:scale-110 hover:bg-brand-hover active:scale-95 dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-900 dark:shadow-black/40 dark:hover:bg-zinc-200"
+      className="fixed bottom-5 right-5 z-50 inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-zinc-200/80 dark:border-zinc-700 bg-white/95 dark:bg-zinc-900/95 backdrop-blur text-zinc-800 dark:text-amber-300 shadow-lg shadow-slate-900/15 dark:shadow-black/50 transition-all hover:scale-105 hover:border-brand dark:hover:border-amber-400 active:scale-95"
     >
       {dark ? (
         <svg
-          className="h-6 w-6"
+          className="h-5 w-5"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -55,7 +55,7 @@ export default function ThemeToggle() {
         </svg>
       ) : (
         <svg
-          className="h-6 w-6"
+          className="h-5 w-5"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

@@ -8,36 +8,47 @@ export type CandidateVote = {
 export type TimelinePoint = { t: number; cumulative: number };
 export type HeatCell = { date: string; hour: number; n: number };
 
-const COLORS = ["#18181b", "#52525b", "#71717a", "#27272a", "#a1a1aa", "#3f3f46", "#d4d4d8"];
+const COLORS = [
+  "#163e7a", // Azul institucional
+  "#D52B1E", // Rojo patrio
+  "#007934", // Verde esmeralda
+  "#d97706", // Ámbar dorado
+  "#7c3aed", // Violeta
+  "#0891b2", // Cian
+  "#be185d", // Magenta
+];
 
 export function VoteBars({ results, total }: { results: CandidateVote[]; total: number }) {
   const max = Math.max(1, ...results.map((r) => Number(r.vote_count)));
 
   return (
     <div>
-      <div className="flex items-end gap-3 h-56">
-        {results.map((r) => {
-          const h = total === 0 ? 0 : Math.max(2, Math.round((Number(r.vote_count) / max) * 100));
+      <div className="flex items-end gap-4 h-60 px-2 pt-4">
+        {results.map((r, i) => {
+          const h = total === 0 ? 0 : Math.max(4, Math.round((Number(r.vote_count) / max) * 100));
+          const color = COLORS[i % COLORS.length];
           return (
             <div
               key={r.candidate_id}
               className="flex-1 flex flex-col items-center gap-2 h-full justify-end"
             >
-              <span className="text-xs font-mono text-zinc-500">
+              <span className="text-xs font-bold font-mono text-zinc-700 dark:text-zinc-200">
                 {Number(r.vote_count).toLocaleString()}
               </span>
               <div
-                className="w-full max-w-[64px] rounded-t bg-brand dark:bg-zinc-100 transition-all duration-700"
-                style={{ height: `${h}%` }}
+                className="w-full max-w-[68px] rounded-t-lg shadow-xs transition-all duration-700"
+                style={{ height: `${h}%`, backgroundColor: color }}
               />
-              <span className="text-[11px] leading-tight text-center break-words">
+              <span className="text-xs font-semibold leading-tight text-center break-words text-zinc-700 dark:text-zinc-300">
                 {r.candidate_name}
               </span>
             </div>
           );
         })}
       </div>
-      <p className="text-xs text-zinc-400 mt-4 text-center">Votos por candidato</p>
+      <p className="text-xs text-zinc-400 mt-4 text-center">
+        Total consolidado por candidatura
+      </p>
     </div>
   );
 }
@@ -48,7 +59,9 @@ export function DonutChart({ results, total }: { results: CandidateVote[]; total
 
   const fractions = results.map((r) => (total === 0 ? 0 : Number(r.vote_count) / total));
   const slices = results.map((r, i) => ({
+    id: r.candidate_id,
     name: r.candidate_name,
+    party: r.party,
     count: Number(r.vote_count),
     frac: fractions[i],
     offset: fractions.slice(0, i).reduce((a, f) => a + f, 0),
@@ -59,13 +72,13 @@ export function DonutChart({ results, total }: { results: CandidateVote[]; total
   return (
     <div className="flex flex-col sm:flex-row items-center gap-8">
       <div className="relative shrink-0">
-        <svg viewBox="0 0 160 160" className="w-40 h-40 -rotate-90">
+        <svg viewBox="0 0 160 160" className="w-44 h-44 -rotate-90">
           <circle
             cx="80"
             cy="80"
             r={R}
             fill="none"
-            stroke="#e4e4e7"
+            stroke="#e2e8f0"
             className="dark:stroke-zinc-800"
             strokeWidth="22"
           />
@@ -73,7 +86,7 @@ export function DonutChart({ results, total }: { results: CandidateVote[]; total
             (s) =>
               s.frac > 0 && (
                 <circle
-                  key={s.name}
+                  key={s.id}
                   cx="80"
                   cy="80"
                   r={R}
@@ -87,17 +100,32 @@ export function DonutChart({ results, total }: { results: CandidateVote[]; total
           )}
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-2xl font-semibold">{total.toLocaleString()}</span>
-          <span className="text-[11px] text-zinc-400">votos totales</span>
+          <span className="text-2xl font-extrabold font-mono text-zinc-900 dark:text-white">
+            {total.toLocaleString()}
+          </span>
+          <span className="text-[11px] font-medium text-zinc-500">sufragios</span>
         </div>
       </div>
-      <ul className="space-y-2 text-sm w-full">
+      <ul className="space-y-2.5 text-sm w-full">
         {slices.map((s) => (
-          <li key={s.name} className="flex items-center gap-3">
-            <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: s.color }} />
-            <span className="font-medium">{s.name}</span>
-            <span className="text-zinc-500 ml-auto">{s.count.toLocaleString()}</span>
-            <span className="text-zinc-400 text-xs w-10 text-right">
+          <li
+            key={s.id}
+            className="flex items-center gap-3 p-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/50"
+          >
+            <span
+              className="w-3.5 h-3.5 rounded-full shrink-0"
+              style={{ backgroundColor: s.color }}
+            />
+            <div className="min-w-0">
+              <span className="font-semibold text-zinc-900 dark:text-white truncate block">
+                {s.name}
+              </span>
+              {s.party && <span className="text-[11px] text-zinc-500 block">{s.party}</span>}
+            </div>
+            <span className="font-mono font-semibold text-zinc-700 dark:text-zinc-300 ml-auto">
+              {s.count.toLocaleString()}
+            </span>
+            <span className="font-mono text-xs font-bold text-zinc-500 w-11 text-right">
               {total === 0 ? "0%" : `${Math.round(s.frac * 100)}%`}
             </span>
           </li>
@@ -111,7 +139,7 @@ export function ParticipationTimeline({ points }: { points: TimelinePoint[] }) {
   if (points.length < 2) {
     return (
       <p className="text-sm text-zinc-500 py-10 text-center">
-        Aún no hay suficientes datos para mostrar la evolución de participación.
+        Se requieren al menos dos intervalos horarios con votos para graficar la curva de evolución.
       </p>
     );
   }
@@ -135,7 +163,8 @@ export function ParticipationTimeline({ points }: { points: TimelinePoint[] }) {
     .join(" ");
   const area = `${x(points[0].t)},${H - padB} ${line} ${x(points[points.length - 1].t)},${H - padB}`;
 
-  const ticks = cMax <= 5 ? Array.from({ length: cMax + 1 }, (_, i) => i) : [0, Math.round(cMax / 2), cMax];
+  const ticks =
+    cMax <= 5 ? Array.from({ length: cMax + 1 }, (_, i) => i) : [0, Math.round(cMax / 2), cMax];
 
   const fmtT = (t: number) =>
     new Date(t).toLocaleString("es-ES", {
@@ -147,11 +176,11 @@ export function ParticipationTimeline({ points }: { points: TimelinePoint[] }) {
 
   return (
     <div className="overflow-x-auto">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[560px]">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[480px]">
         <defs>
-          <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#18181b" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#18181b" stopOpacity="0" />
+          <linearGradient id="areaFillVotes" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#007934" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#007934" stopOpacity="0" />
           </linearGradient>
         </defs>
         {ticks.map((t) => (
@@ -161,24 +190,42 @@ export function ParticipationTimeline({ points }: { points: TimelinePoint[] }) {
               x2={W - padR}
               y1={y(t)}
               y2={y(t)}
-              stroke="#e4e4e7"
+              stroke="#c2cfe2"
               className="dark:stroke-zinc-800"
             />
-            <text x={padL - 8} y={y(t) + 4} textAnchor="end" fontSize="10" className="fill-zinc-400">
+            <text
+              x={padL - 8}
+              y={y(t) + 4}
+              textAnchor="end"
+              fontSize="11"
+              className="fill-zinc-500 font-mono"
+            >
               {t}
             </text>
           </g>
         ))}
-        <polygon points={area} fill="url(#areaFill)" />
-        <polyline points={line} fill="none" stroke="#18181b" strokeWidth="2" className="dark:stroke-zinc-100" />
-        <text x={x(points[0].t)} y={H - 12} fontSize="10" className="fill-zinc-400">
+        <polygon points={area} fill="url(#areaFillVotes)" />
+        <polyline
+          points={line}
+          fill="none"
+          stroke="#007934"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <text x={x(points[0].t)} y={H - 12} fontSize="11" className="fill-zinc-500 font-mono">
           {fmtT(points[0].t)}
         </text>
-        <text x={x(points[points.length - 1].t)} y={H - 12} fontSize="10" textAnchor="end" className="fill-zinc-400">
+        <text
+          x={x(points[points.length - 1].t)}
+          y={H - 12}
+          fontSize="11"
+          textAnchor="end"
+          className="fill-zinc-500 font-mono"
+        >
           {fmtT(points[points.length - 1].t)}
         </text>
       </svg>
-      <p className="text-xs text-zinc-400 mt-2">Votos acumulados en el tiempo</p>
     </div>
   );
 }
@@ -192,24 +239,35 @@ export function ParticipationHeatmap({ cells }: { cells: HeatCell[] }) {
   const days = Array.from(byDay.keys()).sort();
   const max = Math.max(1, ...cells.map((c) => c.n));
   const hours = Array.from({ length: 24 }, (_, i) => i);
-  const alpha = (n: number) => 0.12 + 0.88 * (n / max);
+  const alpha = (n: number) => 0.2 + 0.8 * (n / max);
+
+  if (days.length === 0) {
+    return (
+      <p className="text-sm text-zinc-500 py-10 text-center">
+        Sin actividad horaria registrada hasta el momento.
+      </p>
+    );
+  }
 
   return (
     <div className="overflow-x-auto">
       <div className="inline-flex flex-col gap-2">
         <div className="flex gap-1">
-          <div className="w-14 shrink-0" />
+          <div className="w-12 shrink-0" />
           {days.map((d) => (
-            <div key={d} className="w-5 text-[9px] text-zinc-400 text-center shrink-0">
+            <div key={d} className="w-6 text-[10px] font-mono text-zinc-500 text-center shrink-0">
               {new Date(d).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit" })}
             </div>
           ))}
         </div>
         <div className="flex gap-1">
-          <div className="w-14 shrink-0 flex flex-col gap-1 items-end">
+          <div className="w-12 shrink-0 flex flex-col gap-1 items-end pr-1">
             {hours.map((h) => (
-              <div key={h} className="h-5 text-[9px] text-zinc-400 leading-none flex items-center">
-                {h}
+              <div
+                key={h}
+                className="h-5 text-[10px] font-mono text-zinc-400 leading-none flex items-center"
+              >
+                {String(h).padStart(2, "0")}h
               </div>
             ))}
           </div>
@@ -221,9 +279,11 @@ export function ParticipationHeatmap({ cells }: { cells: HeatCell[] }) {
                 return (
                   <div
                     key={h}
-                    className="w-5 h-5 rounded-sm"
+                    className={`w-6 h-5 rounded ${
+                      filled ? "" : "bg-zinc-100 dark:bg-zinc-800/60"
+                    }`}
                     style={
-                      filled ? { backgroundColor: `rgba(113,113,122,${alpha(n)})` } : undefined
+                      filled ? { backgroundColor: `rgba(22, 62, 122, ${alpha(n)})` } : undefined
                     }
                     title={`${d} ${String(h).padStart(2, "0")}:00 — ${n} votos`}
                   />
@@ -233,9 +293,6 @@ export function ParticipationHeatmap({ cells }: { cells: HeatCell[] }) {
           ))}
         </div>
       </div>
-      <p className="text-xs text-zinc-400 mt-3">
-        Votos por hora y día · participación
-      </p>
     </div>
   );
 }

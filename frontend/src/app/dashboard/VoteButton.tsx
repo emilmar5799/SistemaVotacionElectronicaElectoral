@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { useState, useTransition } from 'react';
-import { submitVote } from './actions';
-import { useRouter } from 'next/navigation';
-import Modal from './Modal';
-import { friendlyVoteMessage } from './vote-messages';
+import { useState, useTransition } from "react";
+import { submitVote } from "./actions";
+import { useRouter } from "next/navigation";
+import Modal from "./Modal";
+import { friendlyVoteMessage } from "./vote-messages";
 
 type Feedback = {
-  type: 'success' | 'error';
+  type: "success" | "error";
   title: string;
   message: string;
   transactionHash?: string;
@@ -32,15 +32,15 @@ export default function VoteButton({
       const res = await submitVote(electionId, candidateId);
       if (res.success) {
         setFeedback({
-          type: 'success',
-          title: 'Voto emitido',
+          type: "success",
+          title: "Certificado Digital de Sufragio",
           message: friendlyVoteMessage(res.message),
           transactionHash: res.transactionHash,
         });
       } else {
         setFeedback({
-          type: 'error',
-          title: 'No se pudo votar',
+          type: "error",
+          title: "No se pudo registrar el sufragio",
           message: friendlyVoteMessage(res.message),
         });
       }
@@ -50,7 +50,7 @@ export default function VoteButton({
   const close = () => setFeedback(null);
   const closeAndSeeResults = () => {
     setFeedback(null);
-    router.push('/results');
+    router.push(`/results/${electionId}`);
   };
 
   return (
@@ -58,15 +58,19 @@ export default function VoteButton({
       <button
         onClick={handleVote}
         disabled={disabled || isPending}
-        className={`w-full py-2 rounded font-medium transition-colors text-sm ${
+        className={`w-full py-3 px-4 rounded-xl font-semibold transition-all text-sm cursor-pointer ${
           disabled
-            ? 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 cursor-not-allowed'
+            ? "bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 cursor-not-allowed"
             : isPending
-            ? 'opacity-50 cursor-not-allowed bg-brand dark:bg-zinc-100 text-white dark:text-zinc-900'
-            : 'bg-brand dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-brand-hover dark:hover:bg-zinc-200'
+            ? "opacity-70 cursor-wait bg-brand text-white"
+            : "bg-brand hover:bg-brand-hover text-white shadow-xs hover:shadow-md"
         }`}
       >
-        {isPending ? 'Emitiendo voto...' : disabled ? 'Votación cerrada' : 'Emitir Voto'}
+        {isPending
+          ? "Firmando transacción en Polygon..."
+          : disabled
+          ? "Sufragio no disponible"
+          : " ✓ Marcar y Emitir Voto"}
       </button>
 
       {feedback && (
@@ -75,36 +79,38 @@ export default function VoteButton({
           tone={feedback.type}
           title={feedback.title}
           actions={
-            feedback.type === 'success' ? (
+            feedback.type === "success" ? (
               <button
                 onClick={closeAndSeeResults}
-                className="px-4 py-2 rounded font-medium text-sm bg-brand dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-brand-hover dark:hover:bg-zinc-200 transition-colors"
+                className="px-5 py-2.5 rounded-xl font-semibold text-sm bg-brand hover:bg-brand-hover text-white transition-colors cursor-pointer"
               >
-                Ver resultados
+                Consultar Cómputo en Vivo →
               </button>
             ) : (
               <button
                 onClick={close}
-                className="px-4 py-2 rounded font-medium text-sm border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                className="px-4 py-2 rounded-xl font-semibold text-sm border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               >
-                Cerrar
+                Entendido
               </button>
             )
           }
         >
-          {feedback.message}
-          {feedback.type === 'success' && feedback.transactionHash && (
-            <>
-              <br />
+          <span>{feedback.message}</span>
+          {feedback.type === "success" && feedback.transactionHash && (
+            <span className="block mt-4 p-3 rounded-lg bg-zinc-50 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-xs">
+              <strong className="block text-zinc-700 dark:text-zinc-200 mb-1">
+                Comprobante On-Chain (Polygon Amoy):
+              </strong>
               <a
                 href={`https://amoy.polygonscan.com/tx/${feedback.transactionHash}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand dark:text-blue-400 underline break-all"
+                className="font-mono text-brand dark:text-blue-400 underline break-all"
               >
-                Ver transacción en Polygonscan ↗
+                {feedback.transactionHash} ↗
               </a>
-            </>
+            </span>
           )}
         </Modal>
       )}
